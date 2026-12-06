@@ -1,4 +1,6 @@
 import { createApp } from 'vue';
+import 'medeo-font/sans.css';
+import 'medeo-font/mono.css';
 import './style.css';
 import App from './App.vue';
 

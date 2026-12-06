@@ -211,10 +211,10 @@ function getConsumptionColorClass(c: number) {
           <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             Потрачено
           </div>
-          <div class="text-base font-black text-slate-900 dark:text-slate-100 font-mono truncate">
+          <div class="text-base font-black text-slate-900 dark:text-slate-100 font-sans min-w-0 leading-snug break-words">
             {{ formatCurrency(summaryStats.totalCost) }}
           </div>
-          <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold truncate mt-0.5">
+          <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold min-w-0 leading-snug break-words mt-0.5">
             Скидки: {{ formatCurrency(summaryStats.totalDiscounts) }}
           </div>
         </div>
@@ -224,10 +224,10 @@ function getConsumptionColorClass(c: number) {
           <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             Залито литров
           </div>
-          <div class="text-base font-black text-slate-900 dark:text-slate-100 font-mono truncate">
+          <div class="text-base font-black text-slate-900 dark:text-slate-100 font-sans min-w-0 leading-snug break-words">
             {{ formatLiters(summaryStats.totalLiters) }}
           </div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 min-w-0 leading-snug break-words mt-0.5">
             {{ summaryStats.count }} заправок
           </div>
         </div>
@@ -237,10 +237,10 @@ function getConsumptionColorClass(c: number) {
           <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             Средний расход
           </div>
-          <div class="text-base font-black text-slate-900 dark:text-slate-100 font-mono truncate">
+          <div class="text-base font-black text-slate-900 dark:text-slate-100 font-sans min-w-0 leading-snug break-words">
             {{ summaryStats.avgConsumption ? `${summaryStats.avgConsumption} л` : '—' }}
           </div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 min-w-0 leading-snug break-words mt-0.5">
             на 100 км
           </div>
         </div>
@@ -250,10 +250,10 @@ function getConsumptionColorClass(c: number) {
           <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             Средняя цена 1 л
           </div>
-          <div class="text-base font-black text-slate-900 dark:text-slate-100 font-mono truncate">
+          <div class="text-base font-black text-slate-900 dark:text-slate-100 font-sans min-w-0 leading-snug break-words">
             {{ summaryStats.avgEffectivePrice }} ₽/л
           </div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 min-w-0 leading-snug break-words mt-0.5">
             Стела: ~{{ summaryStats.avgStationPrice }} ₽/л
           </div>
         </div>
@@ -268,24 +268,24 @@ function getConsumptionColorClass(c: number) {
         class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 transition-colors"
       >
         <!-- Top Row: Date, Mileage, Delta, Edit/Delete Buttons -->
-        <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800/80 mb-2.5">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800/80 mb-2.5">
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
               {{ formatDateRu(item.date) }}
             </span>
-            <span class="text-sm font-black text-slate-900 dark:text-slate-100 font-mono">
+            <span class="text-sm font-black text-slate-900 dark:text-slate-100 font-sans whitespace-nowrap">
               {{ formatKm(item.mileage) }}
             </span>
             <span
               v-if="item.deltaKm > 0"
-              class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+              class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap"
             >
               +{{ item.deltaKm }} км
             </span>
           </div>
 
           <!-- Actions -->
-          <div class="flex items-center gap-1">
+          <div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
             <button
               v-if="item.photoId && photoMap.get(item.photoId)"
               @click="lightboxPhoto = photoMap.get(item.photoId) || null"
@@ -314,7 +314,7 @@ function getConsumptionColorClass(c: number) {
             >
               <Trash2 class="w-3.5 h-3.5" />
             </button>
-            <div v-else class="flex items-center gap-1 bg-red-50 dark:bg-red-950/60 p-1 rounded-lg">
+            <div v-else class="flex flex-wrap items-center justify-end gap-1 bg-red-50 dark:bg-red-950/60 p-1 rounded-lg">
               <span class="text-[10px] text-red-700 dark:text-red-300 font-bold px-1">Удалить на {{ formatKm(item.mileage) }}?</span>
               <button
                 @click="confirmDelete(item.id)"
@@ -335,24 +335,24 @@ function getConsumptionColorClass(c: number) {
         </div>
 
         <!-- Middle Row: Liters, Price, Fuel Badge, Total Cost & Discount -->
-        <div class="flex items-baseline justify-between mb-2">
-          <div>
-            <div class="flex items-center gap-2">
+        <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 mb-2">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span
                 v-if="item.fuelType"
-                class="px-1.5 py-0.5 rounded text-[10px] font-black uppercase bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                class="px-1.5 py-0.5 rounded text-[10px] font-black uppercase bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 whitespace-nowrap"
               >
                 АИ-{{ item.fuelType }}
               </span>
 
-              <span v-if="item.liters" class="text-base font-black text-slate-900 dark:text-slate-100 font-mono">
+              <span v-if="item.liters" class="text-base font-black text-slate-900 dark:text-slate-100 font-sans whitespace-nowrap">
                 {{ item.liters }} л
               </span>
               <span v-else class="text-xs text-slate-400 italic">
                 Литры не указаны
               </span>
 
-              <span v-if="item.stationPrice" class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <span v-if="item.stationPrice" class="text-xs text-slate-500 dark:text-slate-400 font-sans whitespace-nowrap">
                 × {{ item.stationPrice }} ₽/л
               </span>
             </div>
@@ -360,7 +360,7 @@ function getConsumptionColorClass(c: number) {
             <!-- Discount Badge -->
             <div
               v-if="item.discountAmount && item.discountAmount > 0.5"
-              class="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50 text-[11px] font-semibold"
+              class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-1 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50 text-[11px] font-semibold"
             >
               <span>По чеку: {{ item.effectiveLiterPrice }} ₽/л</span>
               <span>•</span>
@@ -369,13 +369,13 @@ function getConsumptionColorClass(c: number) {
           </div>
 
           <!-- Total Cost -->
-          <div class="text-right">
-            <div class="text-lg font-black text-slate-900 dark:text-slate-100 font-mono">
+          <div class="text-right whitespace-nowrap">
+            <div class="text-lg font-black text-slate-900 dark:text-slate-100 font-sans">
               {{ formatCurrency(item.actualCost, true) }}
             </div>
             <div
               v-if="item.calculatedCost && item.discountAmount > 0.5"
-              class="text-[11px] text-slate-400 line-through font-mono"
+              class="text-[11px] text-slate-400 line-through font-sans"
             >
               {{ formatCurrency(item.calculatedCost, true) }}
             </div>
@@ -383,29 +383,29 @@ function getConsumptionColorClass(c: number) {
         </div>
 
         <!-- Bottom Row: Consumption Badge & Range or Partial Refuel -->
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-          <div v-if="item.isFullTank && item.consumption" class="flex items-center gap-2">
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-xs">
+          <div v-if="item.isFullTank && item.consumption" class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
             <span
-              class="px-2 py-0.5 rounded-lg border font-bold flex items-center gap-1 text-xs"
+              class="px-2 py-0.5 rounded-lg border font-bold flex items-center gap-1 text-xs whitespace-nowrap"
               :class="getConsumptionColorClass(item.consumption)"
             >
-              <Droplet class="w-3 h-3" />
+              <Droplet class="w-3 h-3 shrink-0" />
               <span>{{ item.consumption }} л/100 км</span>
             </span>
 
-            <span v-if="item.rangeRemaining" class="text-[11px] text-slate-500 dark:text-slate-400">
+            <span v-if="item.rangeRemaining" class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
               Бака {{ activeCar?.tankVolume || 60 }} л хватит на ~{{ item.rangeRemaining }} км
             </span>
           </div>
 
           <div v-else-if="!item.isFullTank" class="flex items-center gap-1.5 text-slate-400 text-[11px] italic">
-            <AlertCircle class="w-3.5 h-3.5" />
+            <AlertCircle class="w-3.5 h-3.5 shrink-0" />
             <span>Частичная заправка (дозаправка)</span>
           </div>
 
           <div v-else class="text-[11px] text-slate-400">Первая отсечка полного бака</div>
 
-          <span v-if="item.notes" class="text-[11px] text-slate-400 max-w-[140px] truncate" :title="item.notes">
+          <span v-if="item.notes" class="w-full text-[11px] text-slate-400 leading-snug break-words" :title="item.notes">
             💬 {{ item.notes }}
           </span>
         </div>

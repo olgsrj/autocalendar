@@ -550,7 +550,7 @@ async function confirmDeleteMisc() {
                   Заменено на {{ formatKm(rule.lastReplacedKm) }} → Следующая: {{ formatKm(rule.lastReplacedKm + rule.intervalKm) }}
                 </span>
                 <span
-                  class="font-black font-mono text-xs"
+                  class="font-black font-sans text-xs"
                   :class="ruleStatusMap[rule.id]?.isOverdueKm ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'"
                 >
                   {{ ruleStatusMap[rule.id]?.isOverdueKm ? `Просрочено на ${formatKm(Math.abs(ruleStatusMap[rule.id]?.remainingKm || 0))}` : `Осталось ${formatKm(ruleStatusMap[rule.id]?.remainingKm || 0)}` }}
@@ -622,7 +622,7 @@ async function confirmDeleteMisc() {
                 <span v-if="ev.mileage" class="text-slate-500"> • {{ formatKm(ev.mileage) }}</span>
                 <span class="text-slate-500"> • {{ ev.organization }}</span>
               </div>
-              <span class="font-mono font-bold text-slate-700 dark:text-slate-300">
+              <span class="font-sans font-bold text-slate-700 dark:text-slate-300">
                 {{ formatCurrency(ev.totalLaborCost) }}
               </span>
             </button>
@@ -685,15 +685,15 @@ async function confirmDeleteMisc() {
         <div class="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2 text-center text-xs">
           <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
             <span class="text-slate-400 block text-[10px]">Работы</span>
-            <span class="font-bold font-mono">{{ formatCurrency(repairTotals.labor) }}</span>
+            <span class="font-bold font-sans">{{ formatCurrency(repairTotals.labor) }}</span>
           </div>
           <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
             <span class="text-slate-400 block text-[10px]">Запчасти</span>
-            <span class="font-bold font-mono">{{ formatCurrency(repairTotals.parts) }}</span>
+            <span class="font-bold font-sans">{{ formatCurrency(repairTotals.parts) }}</span>
           </div>
           <div class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300">
             <span class="text-emerald-600 block text-[10px] font-bold">Итого визиты</span>
-            <span class="font-black font-mono">{{ formatCurrency(repairTotals.total) }}</span>
+            <span class="font-black font-sans">{{ formatCurrency(repairTotals.total) }}</span>
           </div>
         </div>
       </div>
@@ -713,7 +713,7 @@ async function confirmDeleteMisc() {
               <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {{ formatDateRu(order.date) }}
               </span>
-              <span v-if="order.mileage" class="text-sm font-black text-slate-900 dark:text-slate-100 font-mono">
+              <span v-if="order.mileage" class="text-sm font-black text-slate-900 dark:text-slate-100 font-sans">
                 {{ formatKm(order.mileage) }}
               </span>
               <span v-if="order.orderNumber" class="text-xs text-slate-400">
@@ -769,7 +769,7 @@ async function confirmDeleteMisc() {
               class="flex items-center justify-between text-xs gap-2"
             >
               <span class="font-medium text-slate-800 dark:text-slate-200">• {{ work.name }}</span>
-              <span class="font-mono font-bold text-slate-700 dark:text-slate-300 shrink-0">{{ formatCurrency(work.cost) }}</span>
+              <span class="font-sans font-bold text-slate-700 dark:text-slate-300 shrink-0">{{ formatCurrency(work.cost) }}</span>
             </div>
             <button
               v-if="order.items.length > 3"
@@ -797,11 +797,11 @@ async function confirmDeleteMisc() {
               >
                 <span class="truncate">
                   {{ activeParts.find(p => p.id === pid)?.name || 'Деталь' }}
-                  <span v-if="activeParts.find(p => p.id === pid)?.partNumber" class="text-[10px] text-slate-400 font-mono">
+                  <span v-if="activeParts.find(p => p.id === pid)?.partNumber" class="text-[10px] text-slate-400 font-sans">
                     ({{ activeParts.find(p => p.id === pid)?.partNumber }})
                   </span>
                 </span>
-                <span class="font-mono font-bold shrink-0">
+                <span class="font-sans font-bold shrink-0">
                   {{ formatCurrency(activeParts.find(p => p.id === pid)?.totalPrice) }}
                 </span>
               </div>
@@ -827,7 +827,7 @@ async function confirmDeleteMisc() {
               <div>Работы: {{ formatCurrency(order.totalLaborCost) }} <span v-if="order.isCustomTotalLaborCost" class="text-[10px] text-amber-600">(изм. вручную)</span></div>
               <div>Запчасти: {{ formatCurrency(getOrderPartsCost(order)) }}</div>
             </div>
-            <div class="text-sm font-black text-slate-900 dark:text-slate-100 font-mono text-right">
+            <div class="text-sm font-black text-slate-900 dark:text-slate-100 font-sans text-right">
               Итого визит: {{ formatCurrency(order.totalLaborCost + getOrderPartsCost(order)) }}
             </div>
           </div>
@@ -904,7 +904,7 @@ async function confirmDeleteMisc() {
                 {{ item.category === 'tire' ? 'Шиномонтаж' : (item.category === 'wash' ? 'Мойка' : 'Детейлинг') }}
               </span>
               <span class="text-xs text-slate-500">{{ formatDateRu(item.date) }}</span>
-              <span v-if="item.mileage" class="text-xs font-bold text-slate-700 dark:text-slate-300 font-mono">
+              <span v-if="item.mileage" class="text-xs font-bold text-slate-700 dark:text-slate-300 font-sans">
                 • {{ formatKm(item.mileage) }}
               </span>
             </div>
@@ -933,7 +933,7 @@ async function confirmDeleteMisc() {
               <p v-if="item.organization" class="text-xs text-slate-500 mt-0.5">{{ item.organization }}</p>
               <p v-if="item.address" class="text-[11px] text-slate-400 mt-0.5">{{ item.address }}</p>
             </div>
-            <div class="text-base font-black text-slate-900 dark:text-slate-100 font-mono">
+            <div class="text-base font-black text-slate-900 dark:text-slate-100 font-sans">
               {{ formatCurrency(item.cost) }}
             </div>
           </div>

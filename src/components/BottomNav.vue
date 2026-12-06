@@ -55,34 +55,34 @@ const attentionCount = computed(() => {
   <nav
     class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 transition-colors pb-safe"
   >
-    <div class="max-w-xl mx-auto px-2 h-16 flex items-center justify-around">
+    <div class="max-w-xl mx-auto px-1 h-16 flex items-center justify-around">
       <!-- 1. Home -->
       <button
         @click="navigateTo('home')"
         type="button"
-        class="relative flex flex-col items-center justify-center flex-1 h-full py-1 text-xs font-medium transition active:scale-95"
+        class="relative flex min-w-0 flex-col items-center justify-center flex-1 h-full px-0.5 py-1 text-[11px] sm:text-xs font-medium transition active:scale-95"
         :class="currentTab === 'home' ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'"
       >
         <Home class="w-5 h-5 mb-1" :class="currentTab === 'home' ? 'stroke-[2.5]' : 'stroke-2'" />
-        <span>Главная</span>
+        <span class="whitespace-nowrap leading-tight">Главная</span>
       </button>
 
       <!-- 2. Refuelings -->
       <button
         @click="navigateTo('refuelings')"
         type="button"
-        class="relative flex flex-col items-center justify-center flex-1 h-full py-1 text-xs font-medium transition active:scale-95"
+        class="relative flex min-w-0 flex-col items-center justify-center flex-1 h-full px-0.5 py-1 text-[11px] sm:text-xs font-medium transition active:scale-95"
         :class="currentTab === 'refuelings' ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'"
       >
         <Fuel class="w-5 h-5 mb-1" :class="currentTab === 'refuelings' ? 'stroke-[2.5]' : 'stroke-2'" />
-        <span>Заправки</span>
+        <span class="whitespace-nowrap leading-tight">Заправки</span>
       </button>
 
       <!-- 3. Maintenance -->
       <button
         @click="navigateTo('maintenance')"
         type="button"
-        class="relative flex flex-col items-center justify-center flex-1 h-full py-1 text-xs font-medium transition active:scale-95"
+        class="relative flex min-w-0 flex-col items-center justify-center flex-1 h-full px-0.5 py-1 text-[11px] sm:text-xs font-medium transition active:scale-95"
         :class="currentTab === 'maintenance' ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'"
       >
         <div class="relative">
@@ -94,29 +94,29 @@ const attentionCount = computed(() => {
             {{ attentionCount > 9 ? '9+' : attentionCount }}
           </span>
         </div>
-        <span>ТО и Сервис</span>
+        <span class="whitespace-nowrap leading-tight">Сервис</span>
       </button>
 
       <!-- 4. Parts & Tires -->
       <button
         @click="navigateTo('parts_tires')"
         type="button"
-        class="relative flex flex-col items-center justify-center flex-1 h-full py-1 text-xs font-medium transition active:scale-95"
+        class="relative flex min-w-0 flex-col items-center justify-center flex-1 h-full px-0.5 py-1 text-[11px] sm:text-xs font-medium transition active:scale-95"
         :class="currentTab === 'parts_tires' ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'"
       >
         <Package class="w-5 h-5 mb-1" :class="currentTab === 'parts_tires' ? 'stroke-[2.5]' : 'stroke-2'" />
-        <span>Склад и Шины</span>
+        <span class="whitespace-nowrap leading-tight">Склад</span>
       </button>
 
       <!-- 5. Analytics -->
       <button
         @click="navigateTo('analytics')"
         type="button"
-        class="relative flex flex-col items-center justify-center flex-1 h-full py-1 text-xs font-medium transition active:scale-95"
+        class="relative flex min-w-0 flex-col items-center justify-center flex-1 h-full px-0.5 py-1 text-[11px] sm:text-xs font-medium transition active:scale-95"
         :class="currentTab === 'analytics' ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'"
       >
         <BarChart3 class="w-5 h-5 mb-1" :class="currentTab === 'analytics' ? 'stroke-[2.5]' : 'stroke-2'" />
-        <span>Аналитика</span>
+        <span class="whitespace-nowrap leading-tight">Аналитика</span>
       </button>
     </div>
   </nav>

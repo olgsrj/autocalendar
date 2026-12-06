@@ -7,6 +7,10 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-medeo-sans)'],
+        mono: ['var(--font-medeo-mono)'],
+      },
       colors: {
         brand: {
           50: '#eff6ff',

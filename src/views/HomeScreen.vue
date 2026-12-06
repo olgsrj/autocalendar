@@ -75,7 +75,14 @@ const ownershipDurationText = computed(() => {
   if (years > 0) parts.push(pluralize(years, 'год', 'года', 'лет'));
   if (months > 0) parts.push(pluralize(months, 'мес.', 'мес.', 'мес.'));
 
-  return `${parts.join(' ')} (${days.toLocaleString('ru-RU')} дн.)`;
+  return parts.length > 0 ? parts.join(' ') : '0 мес.';
+});
+
+const ownershipDaysText = computed(() => {
+  const car = activeCar.value;
+  if (!car) return '';
+  const days = calculateOwnershipDays(car.purchaseDate, car.soldDate);
+  return pluralize(days, 'день', 'дня', 'дней');
 });
 
 // Attention Alerts Aggregator
@@ -301,10 +308,10 @@ function openNewRefuelModal() {
               <Edit2 class="w-3.5 h-3.5" />
             </button>
           </div>
-          <div class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight font-mono">
+          <div class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight font-sans">
             {{ formatKm(currentMileage) }}
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 min-w-0 leading-snug">
             Мой пробег: {{ formatKm(financialSummary.ownedMileage) }}
             <span v-if="activeCar?.purchaseDate"> (с {{ formatDateRu(activeCar.purchaseDate) }})</span>
           </div>
@@ -315,10 +322,10 @@ function openNewRefuelModal() {
           <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
             За {{ currentYear }} год
           </span>
-          <div class="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 tracking-tight font-mono">
+          <div class="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 tracking-tight font-sans">
             {{ formatKm(currentYearMileageInfo.yearMileage) }}
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 min-w-0 leading-snug">
             ~{{ Math.round(dailyPaceKm * 30) }} км/мес
             (~{{ Math.round(dailyPaceKm) }} км/день)
           </div>
@@ -370,7 +377,7 @@ function openNewRefuelModal() {
                 class="w-2 h-2 rounded-full shrink-0"
                 :class="alert.isCritical ? 'bg-red-500 animate-pulse' : 'bg-amber-500'"
               ></span>
-              <h4 class="font-bold text-slate-900 dark:text-slate-100 text-sm truncate">
+              <h4 class="font-bold text-slate-900 dark:text-slate-100 text-sm min-w-0 leading-snug">
                 {{ alert.title }}
               </h4>
             </div>
@@ -425,11 +432,11 @@ function openNewRefuelModal() {
             <Fuel class="w-3.5 h-3.5 text-blue-500" />
             <span>Расход топлива</span>
           </div>
-          <div class="text-xl font-black text-slate-900 dark:text-slate-100 font-mono">
+          <div class="text-xl font-black text-slate-900 dark:text-slate-100 font-sans">
             {{ fuelConsumptionStats.avg ? `${fuelConsumptionStats.avg} л` : '—' }}
             <span class="text-xs font-normal text-slate-500">/ 100 км</span>
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 min-w-0 leading-snug">
             <span v-if="fuelConsumptionStats.last">Посл.: {{ fuelConsumptionStats.last }} л</span>
             <span v-if="fuelConsumptionStats.range"> • Бака: ~{{ fuelConsumptionStats.range }} км</span>
           </div>
@@ -441,11 +448,11 @@ function openNewRefuelModal() {
             <Coins class="w-3.5 h-3.5 text-amber-500" />
             <span>Стоимость 1 км</span>
           </div>
-          <div class="text-xl font-black text-slate-900 dark:text-slate-100 font-mono">
+          <div class="text-xl font-black text-slate-900 dark:text-slate-100 font-sans">
             {{ formatCurrency(financialSummary.costPerKm, true) }}
             <span class="text-xs font-normal text-slate-500">/ км</span>
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 min-w-0 leading-snug">
             С покупкой: {{ formatCurrency(financialSummary.costPerKmWithPurchase, true) }}/км
           </div>
         </div>
@@ -456,11 +463,11 @@ function openNewRefuelModal() {
             <TrendingUp class="w-3.5 h-3.5 text-emerald-500" />
             <span>Стоимость в день</span>
           </div>
-          <div class="text-xl font-black text-slate-900 dark:text-slate-100 font-mono">
+          <div class="text-xl font-black text-slate-900 dark:text-slate-100 font-sans">
             {{ formatCurrency(financialSummary.costPerDay) }}
             <span class="text-xs font-normal text-slate-500">/ день</span>
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 min-w-0 leading-snug">
             {{ formatCurrency(financialSummary.costPerMonth) }}/мес
             <span v-if="financialSummary.percentOfSalary" class="text-blue-600 dark:text-blue-400 font-semibold">
               ({{ financialSummary.percentOfSalary }}%)
@@ -468,17 +475,17 @@ function openNewRefuelModal() {
           </div>
         </div>
 
-        <!-- 4. Ownership duration & Saved discounts -->
+        <!-- 4. Ownership duration -->
         <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
           <div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-semibold mb-1">
-            <Calendar class="w-3.5 h-3.5 text-purple-500" />
+            <Calendar class="w-3.5 h-3.5 text-purple-500 shrink-0" />
             <span>Стаж владения</span>
           </div>
-          <div class="text-sm font-black text-slate-900 dark:text-slate-100 truncate">
+          <div class="text-base font-black text-slate-900 dark:text-slate-100 leading-tight">
             {{ ownershipDurationText }}
           </div>
-          <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1 truncate">
-            Скидки АЗС: {{ formatCurrency(financialSummary.totalSavedDiscounts) }}
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+            {{ ownershipDaysText }}
           </div>
         </div>
       </div>
@@ -486,13 +493,13 @@ function openNewRefuelModal() {
 
     <!-- Block 6: Financial Summary Section -->
     <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 transition-colors">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="font-bold text-slate-900 dark:text-slate-100 text-base whitespace-nowrap">
           Финансовая сводка
         </h3>
 
         <!-- Period selector chips -->
-        <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+        <div class="ml-auto flex shrink-0 items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
           <button
             @click="selectedPeriod = 'all'"
             type="button"
@@ -525,7 +532,7 @@ function openNewRefuelModal() {
         <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-0.5">
           Всего на содержание:
         </div>
-        <div class="text-3xl font-black text-slate-900 dark:text-slate-100 font-mono tracking-tight">
+        <div class="text-3xl font-black text-slate-900 dark:text-slate-100 font-sans tracking-tight">
           {{ formatCurrency(periodMetrics.maintenance) }}
         </div>
         <div v-if="selectedPeriod === 'all' && periodMetrics.purchase > 0" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -562,7 +569,7 @@ function openNewRefuelModal() {
         <!-- 1. Fuel -->
         <div
           @click="navigateTo('refuelings')"
-          class="pt-2 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
+          class="pt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
         >
           <div class="flex items-center gap-2.5">
             <div class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></div>
@@ -571,10 +578,10 @@ function openNewRefuelModal() {
             </span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-mono">
+            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-sans">
               {{ formatCurrency(periodMetrics.fuel) }}
             </span>
-            <span class="text-[11px] text-slate-400 font-mono w-12 text-right">
+            <span class="text-[11px] text-slate-400 font-sans w-12 text-right">
               {{ periodMetrics.maintenance ? Math.round((periodMetrics.fuel / periodMetrics.maintenance) * 100) : 0 }}%
             </span>
             <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
@@ -584,7 +591,7 @@ function openNewRefuelModal() {
         <!-- 2. Parts -->
         <div
           @click="navigateTo('parts_tires')"
-          class="pt-2 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
+          class="pt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
         >
           <div class="flex items-center gap-2.5">
             <div class="w-3 h-3 rounded-full bg-amber-500 shrink-0"></div>
@@ -593,10 +600,10 @@ function openNewRefuelModal() {
             </span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-mono">
+            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-sans">
               {{ formatCurrency(periodMetrics.parts) }}
             </span>
-            <span class="text-[11px] text-slate-400 font-mono w-12 text-right">
+            <span class="text-[11px] text-slate-400 font-sans w-12 text-right">
               {{ periodMetrics.maintenance ? Math.round((periodMetrics.parts / periodMetrics.maintenance) * 100) : 0 }}%
             </span>
             <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
@@ -606,7 +613,7 @@ function openNewRefuelModal() {
         <!-- 3. Service -->
         <div
           @click="navigateTo('maintenance')"
-          class="pt-2 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
+          class="pt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
         >
           <div class="flex items-center gap-2.5">
             <div class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></div>
@@ -615,10 +622,10 @@ function openNewRefuelModal() {
             </span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-mono">
+            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-sans">
               {{ formatCurrency(periodMetrics.service) }}
             </span>
-            <span class="text-[11px] text-slate-400 font-mono w-12 text-right">
+            <span class="text-[11px] text-slate-400 font-sans w-12 text-right">
               {{ periodMetrics.maintenance ? Math.round((periodMetrics.service / periodMetrics.maintenance) * 100) : 0 }}%
             </span>
             <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
@@ -628,7 +635,7 @@ function openNewRefuelModal() {
         <!-- 4. Misc -->
         <div
           @click="navigateTo('analytics')"
-          class="pt-2 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
+          class="pt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
         >
           <div class="flex items-center gap-2.5">
             <div class="w-3 h-3 rounded-full bg-purple-500 shrink-0"></div>
@@ -637,10 +644,10 @@ function openNewRefuelModal() {
             </span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-mono">
+            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-sans">
               {{ formatCurrency(periodMetrics.misc) }}
             </span>
-            <span class="text-[11px] text-slate-400 font-mono w-12 text-right">
+            <span class="text-[11px] text-slate-400 font-sans w-12 text-right">
               {{ periodMetrics.maintenance ? Math.round((periodMetrics.misc / periodMetrics.maintenance) * 100) : 0 }}%
             </span>
             <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
@@ -651,7 +658,7 @@ function openNewRefuelModal() {
         <div
           v-if="selectedPeriod === 'all' && periodMetrics.purchase > 0"
           @click="navigateTo('settings')"
-          class="pt-2 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
+          class="pt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition"
         >
           <div class="flex items-center gap-2.5">
             <div class="w-3 h-3 rounded-full bg-slate-400 shrink-0"></div>
@@ -660,7 +667,7 @@ function openNewRefuelModal() {
             </span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-slate-600 dark:text-slate-400 font-mono">
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-400 font-sans">
               {{ formatCurrency(periodMetrics.purchase) }}
             </span>
             <ChevronRight class="w-3.5 h-3.5 text-slate-400" />

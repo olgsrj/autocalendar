@@ -240,7 +240,7 @@ async function onSave() {
                 v-model="formPartNumber"
                 type="text"
                 placeholder="W71275, 96879797"
-                class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-mono font-bold focus:ring-2 focus:ring-amber-500"
+                class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-sans font-bold focus:ring-2 focus:ring-amber-500"
               />
             </div>
 

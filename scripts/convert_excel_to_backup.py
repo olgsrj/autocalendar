@@ -22,6 +22,13 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 EXCEL_PATH = PROJECT_ROOT / "Автокалендарь.xlsx"
 OUTPUT_JSON_PATH = PROJECT_ROOT / "autocalendar_initial_backup.json"
 
+PARTIAL_TANK_EXCEL_ROWS = {
+    24, 27, 30, 55, 63, 108, 139, 141, 144, 165,
+    177, 181, 183, 191, 194, 195, 198, 200, 203
+}
+LITERS_CORRECTIONS = {55: (10.0, 15.0)}
+COST_CORRECTIONS = {13: 473.0, 138: 770.34, 180: 65.70}
+
 
 def safe_float(val, default=None):
     if val is None:
@@ -121,6 +128,40 @@ def run_conversion():
             "actualCost": safe_float(cost_val, 0.0)
         })
 
+    cost_correction_total = 0.0
+    for item in raw_refuelings:
+        excel_row = item["excelRow"]
+        correction_notes = []
+
+        if excel_row in LITERS_CORRECTIONS:
+            original_liters, corrected_liters = LITERS_CORRECTIONS[excel_row]
+            if item["liters"] is None or abs(item["liters"] - original_liters) > 0.001:
+                raise ValueError(f"Строка {excel_row}: исходный объём изменился, исправление отменено")
+            item["liters"] = corrected_liters
+            correction_notes.append(
+                f"Объём исправлен с {original_liters:.2f} л на {corrected_liters:.2f} л по сумме чека."
+            )
+
+        if excel_row in COST_CORRECTIONS:
+            original_cost = COST_CORRECTIONS[excel_row]
+            if abs(item["actualCost"] - original_cost) > 0.001:
+                raise ValueError(f"Строка {excel_row}: исходная сумма изменилась, исправление отменено")
+            if not item["liters"] or not item["stationPrice"]:
+                raise ValueError(f"Строка {excel_row}: невозможно восстановить сумму чека")
+            corrected_cost = round(item["liters"] * item["stationPrice"], 2)
+            cost_correction_total += corrected_cost - original_cost
+            item["actualCost"] = corrected_cost
+            correction_notes.append(
+                f"Аномальная сумма {original_cost:.2f} ₽ заменена расчётной {corrected_cost:.2f} ₽."
+            )
+
+        if excel_row in PARTIAL_TANK_EXCEL_ROWS:
+            correction_notes.append("Отмечена как частичная из-за аномалии в цепочке расхода.")
+
+        item["notes"] = " ".join(correction_notes) or None
+
+    cost_correction_total = round(cost_correction_total, 2)
+
     # Сортировка строго по пробегу (ASC), при равенстве - по дате
     raw_refuelings.sort(key=lambda x: (x["mileage"], x["date"]))
 
@@ -153,11 +194,7 @@ def run_conversion():
         elif liters and liters > 0:
             effective_liter_price = round(actual_cost / liters, 2)
 
-        # Флаг полного бака: последняя дозаправка 203408 - частичная (дельта 48 км, 21 л)
-        if km == 203408:
-            is_full_tank = False
-        else:
-            is_full_tank = True
+        is_full_tank = km != 203408 and item["excelRow"] not in PARTIAL_TANK_EXCEL_ROWS
 
         is_missed_previous = False
         consumption = None
@@ -199,7 +236,7 @@ def run_conversion():
             "consumption": consumption,
             "rangeRemaining": range_remaining,
             "photoId": None,
-            "notes": None
+            "notes": item["notes"]
         })
 
     # 3. Обработка листа «Сервис» (группировка в 27 заказ-нарядов)
@@ -505,7 +542,7 @@ def run_conversion():
     }
 
     expected_counts = {
-        "refuelings": 201,
+        "refuelings": 204,
         "serviceEvents": 27,
         "parts": 84,
         "maintenanceRules": 9,
@@ -523,7 +560,10 @@ def run_conversion():
     corrected_refueling = next(r for r in refuelings if r["mileage"] == 186355)
     assert corrected_refueling["date"] == "2025-05-01"
     assert all(r["fuelType"] == "95" for r in refuelings)
-    assert refuelings[-1]["mileage"] == 203408 and not refuelings[-1]["isFullTank"]
+    partial_refueling = next(r for r in refuelings if r["mileage"] == 203408)
+    assert not partial_refueling["isFullTank"]
+    assert sum(not r["isFullTank"] for r in refuelings) == 20
+    assert refuelings[-1]["mileage"] == expected_current_mileage
     assert all(p["status"] == "wishlist" for p in parts if p["id"] >= "part-080")
     assert any(p["status"] == "in_stock" for p in parts)
     assert all(
@@ -548,16 +588,18 @@ def run_conversion():
     print("\n" + "=" * 65)
     print("🎯 ОТЧЁТ О СВЕРКЕ КОНТРОЛЬНЫХ СУММ С ЛИСТОМ «ОБЩЕЕ»:")
     print("=" * 65)
-    print(f"{'Показатель':<28} | {'Эталон (Excel)':<15} | {'Итог скрипта':<15} | {'Статус'}")
+    print(f"Исходная сумма топлива Excel: {expected_fuel_cost:.2f} ₽")
+    print(f"Корректировка аномальных чеков: +{cost_correction_total:.2f} ₽")
+    print(f"{'Показатель':<28} | {'Ожидание + испр.':<15} | {'Итог скрипта':<15} | {'Статус'}")
     print("-" * 65)
 
     checks = [
-        ("Стоимость бензина", expected_fuel_cost, calc_fuel),
+        ("Стоимость бензина", expected_fuel_cost + cost_correction_total, calc_fuel),
         ("Стоимость запчастей", expected_parts_cost, calc_parts),
         ("Стоимость сервиса", expected_service_cost, calc_service),
         ("Прочие траты", expected_misc_cost, calc_misc),
-        ("Всего на содержание", expected_total_maint, calc_maintenance),
-        ("Всего с покупкой", expected_grand_total, calc_grand),
+        ("Всего на содержание", expected_total_maint + cost_correction_total, calc_maintenance),
+        ("Всего с покупкой", expected_grand_total + cost_correction_total, calc_grand),
         ("Текущий пробег, км", float(expected_current_mileage), float(max_mileage))
     ]
 
@@ -567,7 +609,8 @@ def run_conversion():
         status = "✅ СОВПАЛО" if diff < 0.01 else f"❌ РАСХОЖДЕНИЕ ({diff:.2f})"
         if diff >= 0.01:
             all_matched = False
-        print(f"{label:<28} | {exp:>12.2f} ₽ | {act:>12.2f} ₽ | {status}")
+        unit = "км" if label == "Текущий пробег, км" else "₽"
+        print(f"{label:<28} | {exp:>12.2f} {unit} | {act:>12.2f} {unit} | {status}")
 
     print("=" * 65)
 

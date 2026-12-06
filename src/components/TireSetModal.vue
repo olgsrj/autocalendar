@@ -179,7 +179,7 @@ async function onSave() {
                 v-model="formDimension"
                 type="text"
                 placeholder="195/55 R15 85V"
-                class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-mono font-bold"
+                class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-sans font-bold"
               />
             </div>
             <div>

@@ -346,14 +346,14 @@ async function requestNotificationPermission() {
 
               <!-- Badges & info -->
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                <span v-if="car.plateNumber" class="font-mono font-bold uppercase text-slate-700 dark:text-slate-300">
+                <span v-if="car.plateNumber" class="font-sans font-bold uppercase text-slate-700 dark:text-slate-300">
                   {{ car.plateNumber }}
                 </span>
                 <span v-if="car.defaultFuelType" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                   {{ car.defaultFuelType }}
                 </span>
                 <span>
-                  {{ formatKm(car.purchaseMileage) }} → <b class="text-slate-900 dark:text-slate-100 font-mono">{{ formatKm(car.currentMileage) }}</b>
+                  {{ formatKm(car.purchaseMileage) }} → <b class="text-slate-900 dark:text-slate-100 font-sans">{{ formatKm(car.currentMileage) }}</b>
                 </span>
               </div>
 
@@ -556,7 +556,7 @@ async function requestNotificationPermission() {
               @change="onSaveThresholds"
               type="text"
               inputmode="decimal"
-              class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-sans font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
@@ -567,7 +567,7 @@ async function requestNotificationPermission() {
               @change="onSaveThresholds"
               type="text"
               inputmode="decimal"
-              class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-sans font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
         </div>
@@ -578,7 +578,7 @@ async function requestNotificationPermission() {
             v-model="tireAgeInput"
             @change="onSaveThresholds"
             type="number"
-            class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-sans font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>
@@ -607,7 +607,7 @@ async function requestNotificationPermission() {
             type="text"
             inputmode="decimal"
             placeholder="130 000"
-            class="w-full h-11 px-3.5 pr-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm font-semibold font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full h-11 px-3.5 pr-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm font-semibold font-sans text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <input
             v-else
@@ -615,9 +615,9 @@ async function requestNotificationPermission() {
             readonly
             :value="'••••••••'"
             @click="showSalary = true"
-            class="w-full h-11 px-3.5 pr-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm font-semibold font-mono tracking-widest text-slate-900 dark:text-slate-100 cursor-pointer"
+            class="w-full h-11 px-3.5 pr-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm font-semibold font-sans tracking-widest text-slate-900 dark:text-slate-100 cursor-pointer"
           />
-          <span class="absolute right-3.5 top-3 text-xs text-slate-400 font-mono">₽</span>
+          <span class="absolute right-3.5 top-3 text-xs text-slate-400 font-sans">₽</span>
         </div>
         <p class="text-[11px] text-slate-400">
           Используется на Главной для расчёта доли расходов на содержание в % от зарплаты.
@@ -646,13 +646,13 @@ async function requestNotificationPermission() {
       <!-- State of Local DB Badge -->
       <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-xs space-y-2">
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-slate-600 dark:text-slate-300">
-          <div>Автомобилей: <b class="text-slate-900 dark:text-slate-100 font-mono">{{ cars.length }}</b></div>
-          <div>Заправок: <b class="text-slate-900 dark:text-slate-100 font-mono">{{ refuelings.length }}</b></div>
-          <div>Заказ-нарядов: <b class="text-slate-900 dark:text-slate-100 font-mono">{{ serviceEvents.length }}</b></div>
-          <div>Запчастей: <b class="text-slate-900 dark:text-slate-100 font-mono">{{ parts.length }}</b></div>
-          <div>Шин: <b class="text-slate-900 dark:text-slate-100 font-mono">{{ tireSets.length }}</b></div>
-          <div>Фотографий: <b class="text-slate-900 dark:text-slate-100 font-mono">{{ photosCount }}</b></div>
-          <div>Занято браузером: <b class="text-slate-900 dark:text-slate-100 font-mono">{{ formatStorageSize(storageUsageBytes) }}</b></div>
+          <div>Автомобилей: <b class="text-slate-900 dark:text-slate-100 font-sans">{{ cars.length }}</b></div>
+          <div>Заправок: <b class="text-slate-900 dark:text-slate-100 font-sans">{{ refuelings.length }}</b></div>
+          <div>Заказ-нарядов: <b class="text-slate-900 dark:text-slate-100 font-sans">{{ serviceEvents.length }}</b></div>
+          <div>Запчастей: <b class="text-slate-900 dark:text-slate-100 font-sans">{{ parts.length }}</b></div>
+          <div>Шин: <b class="text-slate-900 dark:text-slate-100 font-sans">{{ tireSets.length }}</b></div>
+          <div>Фотографий: <b class="text-slate-900 dark:text-slate-100 font-sans">{{ photosCount }}</b></div>
+          <div>Занято браузером: <b class="text-slate-900 dark:text-slate-100 font-sans">{{ formatStorageSize(storageUsageBytes) }}</b></div>
         </div>
 
         <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[11px]">

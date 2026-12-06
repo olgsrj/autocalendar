@@ -132,7 +132,7 @@ async function onConfirm() {
               </h3>
               <p class="text-[11px] text-slate-500 truncate max-w-[220px]">
                 {{ sourcePart.name }}
-                <span v-if="sourcePart.partNumber" class="font-mono">({{ sourcePart.partNumber }})</span>
+                <span v-if="sourcePart.partNumber" class="font-sans">({{ sourcePart.partNumber }})</span>
               </p>
             </div>
           </div>
@@ -206,7 +206,7 @@ async function onConfirm() {
               <input
                 v-model="formPartNumber"
                 type="text"
-                class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-bold"
+                class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-sans font-bold"
               />
             </div>
           </div>

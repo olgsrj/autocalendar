@@ -482,7 +482,7 @@ async function onSave() {
                   <div class="truncate text-xs font-semibold text-slate-800 dark:text-slate-200">{{ part.name }}</div>
                   <div class="truncate text-[10px] text-slate-400">{{ part.category }}</div>
                 </div>
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0">
+                <span class="font-sans text-xs text-slate-500 dark:text-slate-400 shrink-0">
                   {{ formatCurrency(part.totalPrice) }}
                 </span>
                 <button
@@ -546,7 +546,7 @@ async function onSave() {
                       {{ part.category }}<template v-if="part.partNumber"> • {{ part.partNumber }}</template>
                     </span>
                   </span>
-                  <span class="font-mono text-slate-500 dark:text-slate-400 shrink-0">
+                  <span class="font-sans text-slate-500 dark:text-slate-400 shrink-0">
                     {{ formatCurrency(part.totalPrice) }}
                   </span>
                 </label>

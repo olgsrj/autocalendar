@@ -62,6 +62,8 @@ ChartJS.register(
   Filler
 );
 
+ChartJS.defaults.font.family = '"Medeo Sans", sans-serif';
+
 // 1. Period Filter
 const selectedYear = ref<'all' | number>('all');
 const showDiscounts = ref<boolean>(true);
@@ -201,7 +203,59 @@ const periodFilteredData = computed(() => {
   };
 });
 
-// 3. Annual Breakdown Data for Chart 2 & Table
+const expenseCategories = computed(() => {
+  const data = periodFilteredData.value;
+  return [
+    {
+      id: 'fuel',
+      label: 'Топливо (Бензин)',
+      icon: Fuel,
+      dotClass: 'bg-blue-600',
+      iconClass: 'text-blue-600',
+      rateClass: 'text-blue-600 dark:text-blue-400',
+      cost: data.fuelCost,
+      percent: data.fuelPercent,
+      perKm: data.fuelPerKm,
+      target: 'refuelings' as const
+    },
+    {
+      id: 'parts',
+      label: 'Запчасти и расходники',
+      icon: Package,
+      dotClass: 'bg-amber-500',
+      iconClass: 'text-amber-500',
+      rateClass: 'text-amber-600 dark:text-amber-400',
+      cost: data.partsCost,
+      percent: data.partsPercent,
+      perKm: data.partsPerKm,
+      target: 'parts_tires' as const
+    },
+    {
+      id: 'service',
+      label: 'Сервис и ремонт',
+      icon: Wrench,
+      dotClass: 'bg-emerald-500',
+      iconClass: 'text-emerald-500',
+      rateClass: 'text-emerald-600 dark:text-emerald-400',
+      cost: data.serviceCost,
+      percent: data.servicePercent,
+      perKm: data.servicePerKm,
+      target: 'maintenance' as const
+    },
+    {
+      id: 'misc',
+      label: 'Прочие траты (уход, ОСАГО, налоги)',
+      icon: Receipt,
+      dotClass: 'bg-purple-500',
+      iconClass: 'text-purple-500',
+      rateClass: 'text-purple-600 dark:text-purple-400',
+      cost: data.miscCost,
+      percent: data.miscPercent,
+      perKm: data.miscPerKm,
+      target: null
+    }
+  ];
+});
 interface AnnualStats {
   year: number;
   mileage: number;
@@ -462,7 +516,7 @@ function initBarChart() {
       if (!meta || !meta.data) return;
 
       ctx.save();
-      ctx.font = 'bold 10px sans-serif';
+      ctx.font = 'bold 10px "Medeo Sans", sans-serif';
       ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
       ctx.textAlign = 'center';
 
@@ -796,7 +850,8 @@ watch(
   }
 );
 
-onMounted(() => {
+onMounted(async () => {
+  await document.fonts.load('12px "Medeo Sans"');
   renderAllCharts();
 });
 
@@ -874,10 +929,10 @@ onUnmounted(() => {
           <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">
             Всего
           </span>
-          <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 font-mono tracking-tight">
+          <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 font-sans tracking-tight">
             {{ formatCurrency(periodFilteredData.maintenanceTotal) }}
           </span>
-          <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 font-mono mt-0.5">
+          <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 font-sans mt-0.5">
             {{ periodFilteredData.costPerKm.toFixed(2) }} ₽/км
           </span>
         </div>
@@ -885,109 +940,31 @@ onUnmounted(() => {
 
       <!-- Legend with 4 Categories -->
       <div class="mt-4 space-y-2 border-t border-slate-100 dark:border-slate-800/80 pt-3">
-        <!-- 1. Fuel -->
         <div
-          @click="navigateTo('refuelings')"
-          class="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer"
+          v-for="category in expenseCategories"
+          :key="category.id"
+          @click="category.target && navigateTo(category.target)"
+          class="p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition"
+          :class="category.target ? 'cursor-pointer' : ''"
         >
-          <div class="flex items-center gap-2.5">
-            <div class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></div>
-            <div class="flex items-center gap-1.5">
-              <Fuel class="w-3.5 h-3.5 text-blue-600" />
-              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                Топливо (Бензин)
+          <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+            <div class="flex min-w-0 items-center gap-2">
+              <div class="w-3 h-3 rounded-full shrink-0" :class="category.dotClass"></div>
+              <component :is="category.icon" class="w-3.5 h-3.5 shrink-0" :class="category.iconClass" />
+              <span class="min-w-0 text-xs font-semibold text-slate-800 dark:text-slate-200 leading-snug">
+                {{ category.label }}
               </span>
             </div>
-          </div>
-          <div class="flex items-center gap-2 text-right">
-            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-mono">
-              {{ formatCurrency(periodFilteredData.fuelCost) }}
-            </span>
-            <span class="text-[11px] font-mono text-slate-400 w-10 text-right">
-              {{ Math.round(periodFilteredData.fuelPercent) }}%
-            </span>
-            <span class="text-[11px] font-mono text-blue-600 dark:text-blue-400 w-16 text-right">
-              {{ periodFilteredData.fuelPerKm.toFixed(2) }} ₽/км
+            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-sans whitespace-nowrap">
+              {{ formatCurrency(category.cost) }}
             </span>
           </div>
-        </div>
-
-        <!-- 2. Parts -->
-        <div
-          @click="navigateTo('parts_tires')"
-          class="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer"
-        >
-          <div class="flex items-center gap-2.5">
-            <div class="w-3 h-3 rounded-full bg-amber-500 shrink-0"></div>
-            <div class="flex items-center gap-1.5">
-              <Package class="w-3.5 h-3.5 text-amber-500" />
-              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                Запчасти и расходники
-              </span>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 text-right">
-            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-mono">
-              {{ formatCurrency(periodFilteredData.partsCost) }}
+          <div class="mt-1 flex items-center justify-end gap-4 text-[11px] whitespace-nowrap">
+            <span class="font-sans text-slate-400">
+              {{ Math.round(category.percent) }}%
             </span>
-            <span class="text-[11px] font-mono text-slate-400 w-10 text-right">
-              {{ Math.round(periodFilteredData.partsPercent) }}%
-            </span>
-            <span class="text-[11px] font-mono text-amber-600 dark:text-amber-400 w-16 text-right">
-              {{ periodFilteredData.partsPerKm.toFixed(2) }} ₽/км
-            </span>
-          </div>
-        </div>
-
-        <!-- 3. Service -->
-        <div
-          @click="navigateTo('maintenance')"
-          class="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer"
-        >
-          <div class="flex items-center gap-2.5">
-            <div class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></div>
-            <div class="flex items-center gap-1.5">
-              <Wrench class="w-3.5 h-3.5 text-emerald-500" />
-              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                Сервис и ремонт
-              </span>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 text-right">
-            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-mono">
-              {{ formatCurrency(periodFilteredData.serviceCost) }}
-            </span>
-            <span class="text-[11px] font-mono text-slate-400 w-10 text-right">
-              {{ Math.round(periodFilteredData.servicePercent) }}%
-            </span>
-            <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 w-16 text-right">
-              {{ periodFilteredData.servicePerKm.toFixed(2) }} ₽/км
-            </span>
-          </div>
-        </div>
-
-        <!-- 4. Misc -->
-        <div
-          class="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition"
-        >
-          <div class="flex items-center gap-2.5">
-            <div class="w-3 h-3 rounded-full bg-purple-500 shrink-0"></div>
-            <div class="flex items-center gap-1.5">
-              <Receipt class="w-3.5 h-3.5 text-purple-500" />
-              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                Прочие траты (уход, ОСАГО, налоги)
-              </span>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 text-right">
-            <span class="text-xs font-black text-slate-900 dark:text-slate-100 font-mono">
-              {{ formatCurrency(periodFilteredData.miscCost) }}
-            </span>
-            <span class="text-[11px] font-mono text-slate-400 w-10 text-right">
-              {{ Math.round(periodFilteredData.miscPercent) }}%
-            </span>
-            <span class="text-[11px] font-mono text-purple-600 dark:text-purple-400 w-16 text-right">
-              {{ periodFilteredData.miscPerKm.toFixed(2) }} ₽/км
+            <span class="font-sans" :class="category.rateClass">
+              {{ category.perKm.toFixed(2) }} ₽/км
             </span>
           </div>
         </div>

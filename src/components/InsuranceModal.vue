@@ -161,7 +161,7 @@ async function onSave() {
               v-model="formNumber"
               type="text"
               placeholder="ХХХ 0000000000"
-              class="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-mono font-bold focus:ring-2 focus:ring-emerald-500"
+              class="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-sans font-bold focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 

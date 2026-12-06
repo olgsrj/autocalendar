@@ -500,7 +500,7 @@ function getInsuranceDaysRemaining(endDate: string) {
                 v-if="part.partNumber"
                 @click="copyToClipboard(part.partNumber, 'Артикул')"
                 type="button"
-                class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition"
+                class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-sans font-bold flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition"
                 title="Скопировать артикул"
               >
                 <Check v-if="copiedPartNumber === part.partNumber" class="w-3.5 h-3.5 text-emerald-500" />
@@ -529,7 +529,7 @@ function getInsuranceDaysRemaining(endDate: string) {
           <!-- Price & Actions -->
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div>
-              <div v-if="part.totalPrice" class="text-base font-black text-slate-900 dark:text-slate-100 font-mono">
+              <div v-if="part.totalPrice" class="text-base font-black text-slate-900 dark:text-slate-100 font-sans">
                 {{ formatCurrency(part.totalPrice) }}
                 <span v-if="part.quantity > 1" class="text-xs text-slate-400 font-normal">({{ part.quantity }} шт)</span>
               </div>
@@ -662,7 +662,7 @@ function getInsuranceDaysRemaining(endDate: string) {
                 v-if="part.partNumber"
                 @click="copyToClipboard(part.partNumber, 'Артикул')"
                 type="button"
-                class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-slate-200 active:scale-95 transition"
+                class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-sans font-bold flex items-center gap-1.5 hover:bg-slate-200 active:scale-95 transition"
                 title="Скопировать артикул"
               >
                 <Check v-if="copiedPartNumber === part.partNumber" class="w-3.5 h-3.5 text-emerald-500" />
@@ -687,8 +687,8 @@ function getInsuranceDaysRemaining(endDate: string) {
 
             <div class="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2 flex-wrap">
               <span v-if="part.installedMileage !== null && part.installedMileage !== undefined">
-                Установлено на: <strong class="text-slate-900 dark:text-slate-100 font-mono">{{ formatKm(part.installedMileage) }}</strong>
-                <span class="text-slate-400 font-mono"> (прошла {{ formatKm(Math.max(0, currentMileage - part.installedMileage)) }})</span>
+                Установлено на: <strong class="text-slate-900 dark:text-slate-100 font-sans">{{ formatKm(part.installedMileage) }}</strong>
+                <span class="text-slate-400 font-sans"> (прошла {{ formatKm(Math.max(0, currentMileage - part.installedMileage)) }})</span>
               </span>
               <span v-if="part.purchaseDate" class="text-slate-400">
                 • {{ formatDateRu(part.purchaseDate) }}
@@ -706,7 +706,7 @@ function getInsuranceDaysRemaining(endDate: string) {
 
           <!-- Bottom: Price & MANDATORY REBUY BUTTON -->
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <div class="text-base font-black text-slate-900 dark:text-slate-100 font-mono">
+            <div class="text-base font-black text-slate-900 dark:text-slate-100 font-sans">
               {{ formatCurrency(part.totalPrice) }}
             </div>
 
@@ -779,7 +779,7 @@ function getInsuranceDaysRemaining(endDate: string) {
               <h4 class="font-bold text-slate-900 dark:text-slate-100 text-base">
                 {{ tire.name }}
               </h4>
-              <span class="text-xs font-mono font-bold text-slate-500">
+              <span class="text-xs font-sans font-bold text-slate-500">
                 {{ tire.dimension }}
               </span>
             </div>
@@ -818,13 +818,13 @@ function getInsuranceDaysRemaining(endDate: string) {
             <div class="flex items-baseline justify-between">
               <div>
                 <span class="text-xs text-slate-500 block">Общий пробег шин:</span>
-                <span class="text-xl font-black text-slate-900 dark:text-slate-100 font-mono">
+                <span class="text-xl font-black text-slate-900 dark:text-slate-100 font-sans">
                   {{ formatKm(calculateTireTotalMileage(tire)) }}
                 </span>
               </div>
               <div v-if="tire.isMounted" class="text-right">
                 <span class="text-xs text-slate-500 block">В этом сезоне:</span>
-                <span class="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                <span class="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-sans">
                   {{ formatKm(calculateTireSeasonMileage(tire)) }}
                 </span>
               </div>
@@ -901,7 +901,7 @@ function getInsuranceDaysRemaining(endDate: string) {
               </button>
             </div>
           </div>
-          <div class="text-xs text-slate-500 font-mono">
+          <div class="text-xs text-slate-500 font-sans">
             Итоговый пробег: {{ formatKm(tire.baseMileage) }}
           </div>
         </div>
@@ -957,7 +957,7 @@ function getInsuranceDaysRemaining(endDate: string) {
               <button
                 @click="copyToClipboard(ins.policyNumber, 'Полис')"
                 type="button"
-                class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-slate-200 transition active:scale-95"
+                class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-sans font-bold flex items-center gap-1.5 hover:bg-slate-200 transition active:scale-95"
                 title="Скопировать номер полиса"
               >
                 <Check v-if="copiedPartNumber === ins.policyNumber" class="w-3.5 h-3.5 text-emerald-500" />
@@ -991,7 +991,7 @@ function getInsuranceDaysRemaining(endDate: string) {
           <div class="space-y-2 mb-3">
             <div class="text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between">
               <span>Срок: с {{ formatDateRu(ins.startDate) }} по {{ formatDateRu(ins.endDate) }}</span>
-              <span class="font-bold font-mono text-slate-900 dark:text-slate-100">
+              <span class="font-bold font-sans text-slate-900 dark:text-slate-100">
                 {{ formatCurrency(ins.cost) }}
               </span>
             </div>
