@@ -272,7 +272,7 @@ async function onSave() {
               <Wrench class="w-4 h-4" />
             </div>
             <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">
-              {{ editingServiceEvent ? 'Редактировать заказ-наряд' : 'Новый заказ-наряд / ТО' }}
+              {{ editingServiceEvent ? 'Редактировать заказ-наряд' : 'Новый заказ-наряд' }}
             </h3>
           </div>
           <button
@@ -669,7 +669,7 @@ async function onSave() {
             class="flex-1 h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-lg shadow-emerald-500/25 disabled:opacity-50"
           >
             <Check class="w-4 h-4 stroke-[2.5]" />
-            <span>{{ isSubmitting ? 'Сохранение...' : '💾 Сохранить заказ-наряд' }}</span>
+            <span>{{ isSubmitting ? 'Сохранение...' : 'Сохранить' }}</span>
           </button>
         </div>
       </div>

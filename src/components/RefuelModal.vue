@@ -374,8 +374,8 @@ async function onSave() {
           </div>
 
           <!-- Liters & Station Price (2 columns) -->
-          <div class="grid grid-cols-2 gap-3">
-            <div>
+          <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
+            <div class="min-w-0">
               <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Литры (л)
               </label>
@@ -385,11 +385,11 @@ async function onSave() {
                 type="text"
                 inputmode="decimal"
                 placeholder="40.0"
-                class="w-full h-11 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full min-w-0 h-11 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
-            <div>
+            <div class="min-w-0">
               <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Цена стелы (₽/л)
               </label>
