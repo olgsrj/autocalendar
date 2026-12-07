@@ -225,7 +225,7 @@ async function onSave() {
           </button>
         </div>
 
-        <div class="space-y-3.5 overflow-y-auto flex-1 pr-1 py-1">
+        <div class="space-y-3.5 overflow-y-auto flex-1 p-1">
           <!-- Category Tabs -->
           <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
             <button

@@ -143,7 +143,7 @@ async function linkToExisting(event: ServiceEvent) {
         </div>
 
         <!-- Mode: Link to Existing Order List -->
-        <div v-else class="space-y-2 overflow-y-auto flex-1 pr-1 py-1">
+        <div v-else class="space-y-2 overflow-y-auto flex-1 p-1">
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-bold text-slate-500">Выберите заказ-наряд:</span>
             <button

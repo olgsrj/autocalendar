@@ -64,7 +64,7 @@ function goToGarageManagement() {
         </div>
 
         <!-- Cars List -->
-        <div class="space-y-2.5 overflow-y-auto flex-1 pr-1 py-1">
+        <div class="space-y-2.5 overflow-y-auto flex-1 p-1">
           <div
             v-for="car in cars"
             :key="car.id"

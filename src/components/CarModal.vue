@@ -157,7 +157,7 @@ async function onSubmit() {
         </div>
 
         <!-- Form Scroll Area -->
-        <form @submit.prevent="onSubmit" class="space-y-4 overflow-y-auto flex-1 pr-1 py-1">
+        <form @submit.prevent="onSubmit" class="space-y-4 overflow-y-auto flex-1 p-1">
           <!-- 1. Name & Year -->
           <div class="grid grid-cols-3 gap-2.5">
             <div class="col-span-2 space-y-1">

@@ -144,7 +144,7 @@ async function onConfirm() {
           </button>
         </div>
 
-        <div class="space-y-3.5 overflow-y-auto flex-1 pr-1 py-1">
+        <div class="space-y-3.5 overflow-y-auto flex-1 p-1">
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-xs">
             <div class="text-slate-500 mb-0.5">Информация о прошлой покупке:</div>
             <div class="font-bold text-slate-800 dark:text-slate-200">

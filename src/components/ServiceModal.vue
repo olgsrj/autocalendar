@@ -38,6 +38,7 @@ const photoInput = ref<HTMLInputElement | null>(null);
 const workNameInputs = ref<Record<string, HTMLInputElement>>({});
 const isSubmitting = ref(false);
 const formError = ref('');
+const selectedMaintenanceRuleId = ref('');
 
 const calculatedWorksCost = computed(() => formWorks.value.reduce((sum, work) => sum + parseInputNumber(work.cost), 0));
 watch(calculatedWorksCost, sum => {
@@ -172,6 +173,7 @@ watch(() => isServiceModalOpen.value, async open => {
   shelfSearchQuery.value = '';
   isFullPartModalOpen.value = false;
   workNameInputs.value = {};
+  selectedMaintenanceRuleId.value = '';
 
   if (editingServiceEvent.value) {
     const service = editingServiceEvent.value;
@@ -182,6 +184,7 @@ watch(() => isServiceModalOpen.value, async open => {
     formOrderNumber.value = service.orderNumber || '';
     formNotes.value = service.notes || '';
     formWorks.value = service.items.map(item => ({ ...item }));
+    selectedMaintenanceRuleId.value = service.items.find(item => item.maintenanceRuleId)?.maintenanceRuleId || '';
     formTotalLaborCost.value = String(service.totalLaborCost);
     isCustomLaborCost.value = service.isCustomTotalLaborCost || false;
     selectedPartIds.value = [...service.attachedPartIds];
@@ -197,6 +200,7 @@ watch(() => isServiceModalOpen.value, async open => {
     preselectedPartForService.value = null;
     isCustomLaborCost.value = false;
     const rule = preselectedRuleForService.value;
+    selectedMaintenanceRuleId.value = rule?.id || '';
     formWorks.value = [{
       id: `work-${Date.now()}`,
       name: rule ? `Замена: ${rule.name}` : '',
@@ -223,10 +227,11 @@ async function onSave() {
       organization: formOrg.value.trim() || 'Самостоятельно',
       address: formOrg.value !== 'Самостоятельно' ? formAddress.value.trim() || null : null,
       orderNumber: formOrderNumber.value.trim() || null,
-      items: formWorks.value.filter(work => work.name.trim()).map(work => ({
+      items: formWorks.value.filter(work => work.name.trim()).map((work, index) => ({
         ...work,
         name: work.name.trim(),
-        cost: parseInputNumber(work.cost)
+        cost: parseInputNumber(work.cost),
+        maintenanceRuleId: index === 0 ? selectedMaintenanceRuleId.value || null : null
       })),
       totalLaborCost: parseInputNumber(formTotalLaborCost.value),
       isCustomTotalLaborCost: isCustomLaborCost.value,
@@ -284,7 +289,7 @@ async function onSave() {
         </div>
 
         <!-- Form Body -->
-        <div class="space-y-4 overflow-y-auto flex-1 pr-1 py-1">
+        <div class="space-y-4 overflow-y-auto flex-1 p-1">
           <!-- Step 1: Organization & Address -->
           <div class="space-y-2">
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">
@@ -329,6 +334,20 @@ async function onSave() {
               />
             </div>
           </div>
+
+          <select
+            v-model="selectedMaintenanceRuleId"
+            class="w-full min-w-0 h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+            <option value="">Без привязки к ТО</option>
+            <option
+              v-for="rule in activeMaintenanceRules"
+              :key="rule.id"
+              :value="rule.id"
+            >
+              {{ rule.name }}
+            </option>
+          </select>
 
           <!-- Step 2: Mileage & Date & Order # -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -392,16 +411,16 @@ async function onSave() {
                 :key="w.id"
                 class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-2"
               >
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 min-w-0">
                   <input
                     :ref="el => setWorkNameInput(el as Element | null, w.id)"
                     v-model="w.name"
                     list="service-work-names"
                     type="text"
                     placeholder="Название работы (напр., Замена моторного масла)"
-                    class="flex-1 h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    class="flex-1 min-w-0 h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
-                  <div class="relative w-28">
+                  <div class="relative w-24 sm:w-28 shrink-0">
                     <input
                       v-model="w.cost"
                       type="text"
@@ -421,23 +440,6 @@ async function onSave() {
                   </button>
                 </div>
 
-                <!-- Link to Maintenance Rule -->
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[10px] text-slate-400 shrink-0">🔄 Регламент:</span>
-                  <select
-                    v-model="w.maintenanceRuleId"
-                    class="flex-1 h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                  >
-                    <option :value="null">Без привязки к ТО</option>
-                    <option
-                      v-for="rule in activeMaintenanceRules"
-                      :key="rule.id"
-                      :value="rule.id"
-                    >
-                      ТО: {{ rule.name }}
-                    </option>
-                  </select>
-                </div>
               </div>
             </div>
             <datalist id="service-work-names">

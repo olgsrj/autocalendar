@@ -157,7 +157,7 @@ async function onSave() {
           </button>
         </div>
 
-        <div class="space-y-3.5 overflow-y-auto flex-1 pr-1 py-1">
+        <div class="space-y-3.5 overflow-y-auto flex-1 p-1">
           <!-- Status selector -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
